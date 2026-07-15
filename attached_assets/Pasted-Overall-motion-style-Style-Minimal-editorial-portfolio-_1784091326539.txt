@@ -1,0 +1,186 @@
+Overall motion style
+Style: Minimal, editorial portfolio/gallery animation.
+Motion character: Smooth, confident, premium—not bouncy or playful.
+Speed: Medium-fast. Each transition lasts roughly 500–700 ms.
+Easing: Feels like easeInOutCubic (or similar). Objects accelerate gently, move at nearly constant speed briefly, then slow into place. No overshoot or spring.
+Animation sequence
+1. Initial state
+Two image cards are visible side-by-side.
+Everything is aligned on a clean grid.
+No scaling or rotation.
+2. Vertical gallery movement
+
+The entire gallery begins translating upward.
+
+Transform
+
+transform: translateY(-100% to -120%);
+Constant upward movement.
+The next row slides into view from below.
+Previous row exits through the top.
+Motion is continuous rather than snapping.
+3. Horizontal offset
+
+Rows are slightly staggered horizontally.
+
+One column appears shifted a little before or after the other, producing a layered feeling.
+
+Example:
+
+Left column
+
+translateY(...)
+translateX(-10px)
+
+Right column
+
+translateY(...)
+translateX(+10px)
+
+The horizontal movement is subtle—not enough to look like a carousel.
+
+4. Fade behavior
+
+Cards do not abruptly disappear.
+
+Instead:
+
+entering cards fade from about 0 → 1 opacity
+exiting cards fade from 1 → 0
+
+Approximate opacity curve:
+
+0%
+opacity:0
+
+20%
+opacity:.4
+
+60%
+opacity:1
+
+80%
+opacity:1
+
+100%
+opacity:0
+5. Clipping
+
+Nothing scales while entering.
+
+Instead the cards are simply clipped by the container.
+
+overflow:hidden;
+
+creates the illusion that cards naturally pass through a viewport.
+
+6. Circular image reveal
+
+Near the end, the animation switches from stacked gallery images to a large circular portrait.
+
+The circle appears to:
+
+move upward
+slightly scale
+
+Approximate transform:
+
+transform:
+translateY(30px)
+scale(.9);
+
+→
+
+translateY(0)
+scale(1);
+
+Opacity also increases.
+
+No bounce.
+
+7. Final transition
+
+The circular image expands into the next full image.
+
+Feels like:
+
+border-radius:
+50%
+→
+0%
+
+combined with
+
+scale(1)
+
+or a mask reveal.
+
+Motion timing
+0.0s
+First row visible
+
+0.3s
+Gallery starts moving upward
+
+0.8s
+Second row fully visible
+
+1.5s
+Third row enters
+
+2.6s
+Large portrait begins appearing
+
+3.5s
+Portrait settles
+
+4.4s
+Final image fills frame
+Motion characteristics
+✅ Linear path
+✅ Ease-in-out timing
+✅ No spring
+✅ No bounce
+✅ No rotation
+✅ No skew
+✅ Very subtle horizontal staggering
+✅ Opacity crossfade
+✅ Translate-based movement
+✅ Circular mask reveal near the end
+✅ Premium "design agency" presentation style
+Equivalent GSAP-style transforms
+gsap.fromTo(card,
+{
+  y: 60,
+  opacity: 0
+},
+{
+  y: 0,
+  opacity: 1,
+  duration: 0.65,
+  ease: "power3.inOut"
+});
+
+Gallery scroll:
+
+gsap.to(track,{
+  yPercent:-100,
+  duration:0.7,
+  ease:"power3.inOut"
+});
+
+Circle reveal:
+
+gsap.fromTo(circle,{
+  scale:0.9,
+  y:30,
+  opacity:0
+},{
+  scale:1,
+  y:0,
+  opacity:1,
+  duration:0.8,
+  ease:"power3.out"
+});
+
+Overall, the animation relies primarily on translateY + subtle translateX + opacity fades + clipping + a final circular mask/scale reveal, using smooth cubic easing to create a refined editorial feel.

@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/purvesh-dev/"
+title = "Purvesh.Dev"
+version = "1.0.0"
+id = "artifacts/purvesh-dev"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/purvesh-dev/" ]
+localPort = 18729
+
+[services.development]
+run = "pnpm --filter @workspace/purvesh-dev run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/purvesh-dev", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/purvesh-dev/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18729"
+BASE_PATH = "/purvesh-dev/"

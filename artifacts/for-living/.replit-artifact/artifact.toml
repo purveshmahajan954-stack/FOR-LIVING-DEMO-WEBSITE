@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "FOR LIVING"
+version = "1.0.0"
+id = "artifacts/for-living"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18982
+
+[services.development]
+run = "pnpm --filter @workspace/for-living run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/for-living", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/for-living/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18982"
+BASE_PATH = "/"

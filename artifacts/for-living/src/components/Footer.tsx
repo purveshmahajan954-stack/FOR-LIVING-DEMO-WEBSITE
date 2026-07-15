@@ -45,7 +45,7 @@ export function Footer() {
             <h4 className="text-fl-gold text-sm tracking-widest uppercase mb-6">Contact</h4>
             <ul className="space-y-4 text-white/80">
               <li><a href="mailto:info@for-living.it" className="hover:text-white transition-colors text-[16px] text-left">PURVESH.DEV</a></li>
-              <li><a href="tel:+39021234567" className="hover:text-white transition-colors">+39 02 1234567</a></li>
+              <li><a href="tel:+918485838126" className="hover:text-white transition-colors">+91 8485838126</a></li>
             </ul>
           </div>
         </div>

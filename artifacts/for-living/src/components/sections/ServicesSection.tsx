@@ -5,16 +5,19 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 const services = [
   {
     title: "Commercial Living",
-    category: "01 / Office & Retail"
+    category: "01 / Office & Retail",
+    image: "https://cdn.prod.website-files.com/696a99fdabc03596762256b9/6a16fe788323d7e8cfec69c8_Via%20dei%20Giardini%2C%203%2C%2020121%20Milano%20MI%2C%20Italy_02.jpg",
   },
   {
     title: "Residential Living",
-    category: "02 / Private Homes"
+    category: "02 / Private Homes",
+    image: "https://cdn.prod.website-files.com/696a99fdabc03596762256a7/697212f7d044b13fc225dbc3_villah.avif",
   },
   {
     title: "Marine Living",
-    category: "03 / Yachts"
-  }
+    category: "03 / Yachts",
+    image: "https://cdn.prod.website-files.com/696a99fdabc03596762256b9/69e360c2d663ab307845fb4d_uniworld-maria-theresa-Lobby-0872%3D0-ship-slideshow.jpg",
+  },
 ];
 
 export function ServicesSection() {
@@ -56,10 +59,10 @@ export function ServicesSection() {
           {services.map((service, i) => (
             <div key={i} className="service-card group relative aspect-[3/4] overflow-hidden rounded-2xl cursor-pointer">
               <div className="absolute inset-0 bg-fl-sienna z-0" />
-              <img 
-                src="https://cdn.prod.website-files.com/696a99fdabc03596762256a7/6972130068f0cd1f10afbf6f_bg-marble.avif" 
-                alt="Marble background" 
-                className="absolute inset-0 w-full h-full object-cover opacity-40 mix-blend-overlay group-hover:scale-105 transition-transform duration-700"
+              <img
+                src={service.image}
+                alt={service.title}
+                className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:scale-105 transition-transform duration-700"
               />
               <div className="relative z-10 h-full p-8 flex flex-col justify-between">
                 <span className="text-fl-gold text-sm tracking-widest uppercase font-medium">

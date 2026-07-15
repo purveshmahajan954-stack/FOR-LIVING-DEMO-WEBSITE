@@ -98,7 +98,6 @@ export function Hero() {
           className="w-full h-full object-cover object-center"
         />
       </div>
-
       {/* ── Main content ── */}
       <div
         ref={contentRef}
@@ -115,9 +114,7 @@ export function Hero() {
           <p
             ref={taglineRef}
             className="text-fl-gold italic text-xl font-serif tracking-wide"
-          >
-            Made in Italy
-          </p>
+          >PURVESH.DEV</p>
         </div>
 
         {/* Heading */}
@@ -150,7 +147,6 @@ export function Hero() {
           </span>
         </button>
       </div>
-
       {/* ── Feature images ── */}
       <div className="relative z-20 max-w-5xl mx-auto px-6 w-full flex justify-center gap-4 md:gap-8 mt-20">
         {[

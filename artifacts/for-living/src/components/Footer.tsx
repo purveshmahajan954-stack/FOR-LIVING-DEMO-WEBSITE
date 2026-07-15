@@ -8,7 +8,6 @@ export function Footer() {
           <path d="M0 12L1440 12" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" />
         </svg>
       </div>
-
       <div className="max-w-7xl mx-auto px-6 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-24">
           <div className="col-span-1 md:col-span-1">
@@ -53,7 +52,7 @@ export function Footer() {
 
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-white/40 uppercase tracking-widest">
           <p>2026 © For Living S.r.l. - VAT 1234567890</p>
-          <p>Made by Forwwward Studio</p>
+          <p>Made by Purvesh Studio</p>
         </div>
       </div>
     </footer>
